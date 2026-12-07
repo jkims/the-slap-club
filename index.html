@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#171717">
+  <meta name="description" content="Sharpen your Egyptian Rat Slap instincts. Six rules, a shuffled deck, and a table set to your pace. The Slap Club is your personal ERS training room.">
+  <title>The Slap Club — A study in instinct.</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./cards.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="The Slap Club home"><span class="brand-crest" aria-hidden="true">♠</span><span>THE SLAP CLUB<span class="brand-subtitle">A STUDY IN INSTINCT</span></span></a>
+    <nav aria-label="Main navigation"><a href="#training" class="nav-active">Training room</a><button type="button" data-open="rulebook">The rulebook</button><button type="button" data-open="collection">Deck collection</button></nav>
+    <span class="header-note">Good hands. Better instincts.</span>
+  </header>
+  <main id="training" class="main-shell">
+    <section class="page-intro"><div><p class="eyebrow">EGYPTIAN RAT SLAP · THE TRAINING ROOM</p><h1>Instinct, <em>refined.</em></h1><p class="intro-copy">Read the cards. Recognize the pattern. Make your move.</p></div><button class="text-button how-button" data-open="rulebook"><span class="circle-info" aria-hidden="true">i</span> How to play</button></section>
+    <div class="training-layout">
+      <aside class="settings-panel" aria-label="Training settings">
+        <div class="panel-heading"><h2>Your table</h2><span class="tiny-suit" aria-hidden="true">♣</span></div>
+        <fieldset id="session-settings">
+          <legend class="sr-only">Session settings</legend>
+          <div class="setting-section"><div class="label-row"><label>Difficulty</label><span id="difficulty-caption">Find your rhythm</span></div><div class="segmented" id="difficulty-options" role="group" aria-label="Difficulty"><button data-difficulty="leisure" aria-pressed="true">Leisure</button><button data-difficulty="club" aria-pressed="false">Club</button><button data-difficulty="expert" aria-pressed="false">Expert</button></div>
+          <div class="label-row speed-label"><label for="speed">Flip interval</label><output for="speed" id="speed-output">1.8<span>s / card</span></output></div><input id="speed" type="range" min="400" max="3000" step="50" value="1800" aria-label="Time between card flips"><div class="range-labels"><span>Quick · 0.4s</span><span>Considered · 3s</span></div></div>
+          <div class="setting-section rules-section"><div class="label-row"><span class="field-label">Slap rules</span><button type="button" id="toggle-rules" class="understated-button">Select all</button></div><div class="rule-options" id="rule-options"></div><p class="settings-hint" id="settings-hint">Six patterns. One sharp instinct.</p></div>
+        </fieldset>
+        <div class="setting-section deck-section"><div class="label-row"><span class="field-label">Your deck</span><button class="understated-button" data-open="collection">Explore</button></div><div class="deck-options" id="deck-options"></div></div>
+        <div class="settings-bottom"><span aria-hidden="true">◇</span> A fresh shuffle. Every session.</div>
+      </aside>
+      <section class="game-column" aria-label="ERS training table">
+        <div class="game-table" id="game-table">
+          <div class="table-header"><span class="table-state"><span class="status-dot" id="status-dot"></span><span id="table-status">TABLE READY</span></span><span class="deal-count"><span id="card-count">00</span> / 52 CARDS</span></div>
+          <div class="table-mark" aria-hidden="true">THE SLAP CLUB</div>
+          <div class="table-stage" id="table-stage">
+            <div class="stock-area"><div class="stock-card" id="stock-card"></div><p>THE DECK</p><span id="stock-count">52 cards</span></div>
+            <div class="pile-area"><div class="pile-glow"></div><div class="pile-card pile-back" id="pile-back"></div><div class="pile-card pile-middle" id="pile-middle"></div><div class="pile-card pile-front" id="pile-front"></div><div class="card-flash" id="card-flash" aria-hidden="true"></div></div>
+            <div class="bottom-area"><span class="bottom-label">BOTTOM CARD</span><div id="bottom-card" class="bottom-card"><span>—</span></div><span class="pile-count" id="pile-count">Pile is empty</span></div>
+          </div>
+          <div class="table-message"><span id="feedback" role="status" aria-live="polite">A little composure. A quicker hand.</span><p id="table-instruction">Begin your session. Slap only when a pattern appears.</p></div>
+          <div class="table-controls"><button id="main-action" class="main-action"><span class="play-icon" aria-hidden="true"></span><span id="main-action-label">Begin session</span></button><div class="keyboard-hint"><kbd>SPACE</kbd><span>to slap</span></div><div class="utility-controls"><button id="pause-button" class="icon-button" title="Pause session (P)" aria-label="Pause session" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg></button><button id="reset-button" class="icon-button" title="Reset session" aria-label="Reset session"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button><button id="sound-button" class="icon-button" title="Enable sound" aria-label="Enable sound" aria-pressed="false"></button></div></div>
+          <div class="flip-progress" aria-hidden="true"><div id="flip-progress-bar"></div></div>
+          <div class="pause-overlay" id="pause-overlay" hidden><span class="eyebrow">TAKE YOUR TIME</span><h2>A moment of composure.</h2><p>Your table will be right here.</p><button id="resume-button" class="light-button">Resume session</button></div>
+        </div>
+        <div class="session-stats" aria-label="Session statistics"><div class="stat"><span class="stat-label">ACCURACY <span aria-hidden="true">◎</span></span><strong id="stat-accuracy">—<small>%</small></strong><span class="stat-detail" id="accuracy-detail">Make every slap count</span></div><div class="stat"><span class="stat-label">AVG. REACTION <span aria-hidden="true">◷</span></span><strong id="stat-reaction">—<small>ms</small></strong><span class="stat-detail">From flip to fingertips</span></div><div class="stat"><span class="stat-label">BEST STREAK <span aria-hidden="true">♧</span></span><strong id="stat-streak">0<small>slaps</small></strong><span class="stat-detail" id="streak-detail">One good instinct at a time</span></div></div>
+      </section>
+    </div>
+    <section class="rules-strip" aria-label="Patterns to watch"><span class="strip-label">KNOW YOUR MOMENT</span><div id="rule-strip-items"></div><button class="text-button" data-open="rulebook">View the rulebook</button></section>
+    <footer><p>Train the eye. <em>Trust the hand.</em></p><span>THE SLAP CLUB <span class="footer-diamond">◇</span> PRACTICE MAKES INSTINCT.</span></footer>
+  </main>
+  <dialog id="rulebook-dialog" aria-labelledby="rulebook-title" class="modal rulebook-modal"><div class="modal-header"><span class="eyebrow">THE SLAP CLUB · FIELD NOTES</span><button class="close-button" data-close aria-label="Close rulebook">×</button></div><h2 id="rulebook-title">The art of the slap.</h2><p class="modal-intro">Cards flip automatically. Hit <kbd>SPACE</kbd> or the slap button as soon as you spot an enabled pattern—before the next card lands.</p><div id="rulebook-grid" class="rulebook-grid"></div><div class="house-note"><strong>Our house rules</strong><p>Aces count as 1; face cards have no numeric value. Suits never affect a match. A correct slap clears the pile; a miss or false slap leaves it in play. This is pattern practice, without face-card challenges or multiplayer penalties.</p><p>Use <kbd>P</kbd> to pause. Leaving the tab pauses your session automatically. One slap attempt per card.</p></div><button class="dark-button modal-done" data-close>Understood. Let’s play.</button></dialog>
+  <dialog id="collection-dialog" aria-labelledby="collection-title" class="modal collection-modal"><div class="modal-header"><span class="eyebrow">THE SLAP CLUB · PRIVATE COLLECTION</span><button class="close-button" data-close aria-label="Close deck collection">×</button></div><h2 id="collection-title">A hand of distinction.</h2><p class="modal-intro">Three expressions. The same instinct. Choose the deck that feels like yours.</p><div id="collection-grid" class="collection-grid"></div><p class="collection-note">Every deck is a complete 52-card set. Your choice is saved on this device.</p></dialog>
+  <dialog id="results-dialog" aria-labelledby="results-title" class="modal results-modal"><div class="modal-header"><span class="eyebrow">52 CARDS. ONE SHARPER INSTINCT.</span><button class="close-button" data-close aria-label="Close session results">×</button></div><div class="results-crest" aria-hidden="true">♠</div><h2 id="results-title">A fine hand.</h2><p id="results-copy" class="modal-intro"></p><div class="results-score" id="results-score"></div><div class="results-breakdown" id="results-breakdown"></div><button id="play-again" class="dark-button">Another round</button><button class="text-button results-adjust" data-close>Adjust my table</button></dialog>
+</body>
+</html>

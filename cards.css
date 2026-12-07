@@ -1,0 +1,27 @@
+.playing-card {
+  --card-paper: #fafafa;
+  --card-ink: #202020;
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  color: var(--card-ink);
+  background: var(--card-paper);
+  border: 1px solid #d7d7d7;
+  border-radius: 12px;
+  box-shadow: 0 2px 3px #00000010, 0 15px 28px #00000012;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.playing-card svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.playing-card .card-paper { fill: var(--card-paper); }
+.playing-card .card-paper-stroke { stroke: var(--card-paper); }
+.playing-card.deck-noir { --card-paper: #171719; --card-ink: #e6e6e6; border-color: #555; }
+.playing-card.deck-atelier { --card-paper: #fff; --card-ink: #151515; border-radius: 7px; }
+.playing-card.deck-sovereign.is-back { --card-paper: #222; --card-ink: #dedede; border: 4px solid #f4f4f4; }
+.playing-card.deck-noir.is-back { --card-paper: #111; --card-ink: #c3c3c3; border: 3px solid #424242; }
+.playing-card.deck-atelier.is-back { --card-paper: #ededed; --card-ink: #333; border: 3px solid #fff; }
+.playing-card.is-miniature { border-radius: 5px; box-shadow: 0 2px 4px #00000016; }
+.playing-card.is-miniature.is-back { border-width: 2px; }
